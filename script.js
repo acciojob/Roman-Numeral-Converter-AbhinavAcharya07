@@ -1,14 +1,21 @@
 function convertToRoman(num) {
-  	const obj = {
-      0:['M',1000], 
-      1:['D', 500], 
-      2:['C', 100], 
-      3:['L', 50], 
-      4:['X', 10], 
-      5:['V', 5], 
-      6:['I', 1]
-    };
-
+  	const obj = [
+      ['M',1000], 
+      ['D', 500], 
+      ['C', 100], 
+      ['L', 50], 
+      ['X', 10], 
+      ['V', 5], 
+      ['I', 1]
+    ]
+let res = "";
+    for (const [val, symbol] of obj) {
+        if (num == 0) break;
+        let count = Math.floor(num/val);
+        res += symbol.repeat(count);
+        num -= (val * count);
+    }
+    return res;
   //your code here
 
 }

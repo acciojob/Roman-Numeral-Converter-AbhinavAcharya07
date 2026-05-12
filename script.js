@@ -9,7 +9,7 @@ function convertToRoman(num) {
       ['I', 1]
     ]
 let res = "";
-    for (const [val, symbol] of obj) {
+    for (const [symbol,val] of obj) {
         if (num == 0) break;
         let count = Math.floor(num/val);
         res += symbol.repeat(count);
